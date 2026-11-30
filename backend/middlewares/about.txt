@@ -1,0 +1,12 @@
+middlewares/
+------------
+This directory contains Express middleware functions.
+
+Middlewares run between the incoming request and the route handler. They are used for:
+- Authentication & authorization (e.g., verifying JWT tokens)
+- Request validation
+- Logging HTTP requests
+- Error handling
+- Rate limiting
+
+Naming convention: <purpose>Middleware.js  (e.g., authMiddleware.js, validateMiddleware.js)

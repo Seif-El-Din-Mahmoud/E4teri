@@ -1,0 +1,9 @@
+controllers/
+------------
+This directory contains the controller layer of the application.
+
+Controllers handle incoming HTTP requests, call the appropriate service or repository logic,
+and send back HTTP responses. Each controller file typically corresponds to a specific resource
+or feature (e.g., userController.js, projectController.js).
+
+Naming convention: <resource>Controller.js

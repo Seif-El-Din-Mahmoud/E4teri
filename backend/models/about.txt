@@ -1,0 +1,12 @@
+models/
+-------
+This directory contains Sequelize model definitions.
+
+Each model represents a database table and defines:
+- Column names and data types
+- Constraints (e.g., allowNull, unique, defaultValue)
+- Associations between models (hasMany, belongsTo, etc.)
+
+Models are used by the repository/controller layers to interact with the MySQL database.
+
+Naming convention: <ModelName>.js  (e.g., User.js, Project.js) — singular, PascalCase

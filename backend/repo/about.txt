@@ -1,0 +1,13 @@
+repo/
+-----
+This directory contains the repository layer (data access layer).
+
+Repositories abstract all direct database queries away from controllers and services.
+They use Sequelize models to perform CRUD operations and return plain data objects.
+
+Benefits:
+- Keeps database logic in one place
+- Makes controllers cleaner and easier to test
+- Allows swapping the database without changing business logic
+
+Naming convention: <resource>Repo.js  (e.g., userRepo.js, projectRepo.js)

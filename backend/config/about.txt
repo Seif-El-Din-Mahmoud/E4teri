@@ -1,0 +1,7 @@
+config/
+-------
+This directory contains application-wide configuration files.
+
+Files:
+- database.js   : Sets up and exports the Sequelize MySQL connection using environment variables from .env
+- logger.js     : Configures the Winston logger with custom log levels (error, warn, info, http, db, debug) and colored console output

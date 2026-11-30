@@ -1,0 +1,12 @@
+utils/
+------
+This directory contains shared utility/helper functions used across the application.
+
+These are pure, reusable functions with no side effects that don't belong to any
+specific layer (not a controller, middleware, or model).
+
+Examples of what goes here:
+- Token generation / JWT helpers
+
+
+Naming convention: <purpose>.js  (e.g., tokenUtils.js, responseHelper.js)

@@ -1,0 +1,14 @@
+routes/
+-------
+This directory contains Express route definitions.
+
+Each file groups related API endpoints for a specific resource and maps them
+to their corresponding controller functions.
+
+Example structure:
+  POST   /api/users        → userController.create
+  GET    /api/users/:id    → userController.getById
+  PUT    /api/users/:id    → userController.update
+  DELETE /api/users/:id    → userController.delete
+
+Naming convention: <resource>Routes.js  (e.g., userRoutes.js, projectRoutes.js)

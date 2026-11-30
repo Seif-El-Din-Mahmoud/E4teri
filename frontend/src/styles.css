@@ -1,0 +1,350 @@
+@import 'tailwindcss';
+
+:root {
+  --color-ink: #2e2f35;
+  --color-muted: #58595d;
+  --color-bg: #f3fafa;
+  --color-surface: #ffffff;
+  --color-line: #e6e6e7;
+  --color-primary: #ff6d2c;
+  --color-accent: #009387;
+  --color-danger: #d33a2c;
+
+  --tint-peach: #fdf3ea;
+  --tint-mint: #e0f8f2;
+  --tint-lilac: #eeecff;
+  --tint-blue: #d9f2f7;
+
+  --radius: 15px;
+  --radius-sm: 12px;
+  --shadow-hard: 3px 3px 0 var(--color-ink);
+
+  --font-body: 'Inter', Arial, sans-serif;
+  --font-hand: 'Covered By Your Grace', cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :is(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  strong {
+    font-weight: 700;
+  }
+
+  em {
+    color: var(--color-accent);
+    font-family: var(--font-hand);
+    font-style: normal;
+    font-weight: 400;
+  }
+}
+
+@layer components {
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+  }
+
+  .page-title {
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+  }
+
+  .page-title em {
+    font-size: 1.15em;
+  }
+
+  .page-subtitle {
+    color: var(--color-muted);
+    margin-top: 8px;
+  }
+
+  .card {
+    background: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-hard);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+    box-shadow: var(--shadow-hard);
+    transition: transform .18s, box-shadow .18s;
+  }
+
+  .button:hover:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--color-ink);
+  }
+
+  .button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  .button-secondary {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  .button-danger {
+    background: var(--color-danger);
+  }
+
+  .button-small {
+    padding: 8px 16px;
+    font-size: 12px;
+    border-radius: var(--radius-sm);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .badge-pending {
+    background: var(--tint-peach);
+  }
+
+  .badge-picked_up {
+    background: var(--tint-lilac);
+  }
+
+  .badge-in_transit {
+    background: var(--tint-blue);
+  }
+
+  .badge-delivered {
+    background: var(--tint-mint);
+  }
+
+  .form-field {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .form-field label {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+  }
+
+  .input:focus {
+    outline: none;
+    box-shadow: var(--shadow-hard);
+  }
+
+  .form-error {
+    color: var(--color-danger);
+    font-size: 13px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    background: #fff;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-hard);
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .data-table th {
+    text-align: left;
+    padding: 14px 16px;
+    background: var(--tint-mint);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .data-table td {
+    padding: 14px 16px;
+    border-top: 1px solid var(--color-line);
+    vertical-align: middle;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--color-muted);
+    padding: 48px 16px;
+  }
+}
+
+/* Container holding both sides */
+.auth {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+/* Left side: Form */
+.auth-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-surface);
+  padding: 40px;
+}
+
+.auth-left form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-left label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.auth-left input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.auth-left input:focus {
+  outline: none;
+  box-shadow: var(--shadow-hard);
+}
+
+/* Your Neo-brutalist Button Style */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  box-shadow: var(--shadow-hard);
+  transition: transform .18s, box-shadow .18s;
+  margin-top: 8px;
+}
+
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+
+.text-danger {
+  color: var(--color-danger);
+  font-size: 13px;
+  margin-top: -10px;
+  margin-bottom: 14px;
+}
+
+.click-here {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.click-here:hover {
+  text-decoration: underline;
+}
+
+/* Right side: Branding / Slogan */
+.auth-right {
+  flex: 1;
+  background: var(--tint-peach);
+  border-left: 2px solid var(--color-ink);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.auth-right img {
+  width: 90px;
+  margin-bottom: 20px;
+}
+
+.brand {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.slogan {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--color-muted);
+}

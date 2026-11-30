@@ -1,0 +1,10 @@
+secret*.txt
+node_modules/
+dist/
+.angular/
+.env
+*.env
+logs/
+*.log
+secrets/
+*.txt.secret
