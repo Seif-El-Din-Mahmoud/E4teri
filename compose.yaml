@@ -1,0 +1,88 @@
+
+#!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#REPLACE IMAGE NAMES WITH YOUR OWN DOCKER HUB USERNAME BEFORE BUILDING AND PUSHING TO DOCKER HUB
+#!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+services:
+  mysql:
+    image: docker.io/seifeldinmahmoud/delivery-mysql:1.0
+    build: ./database
+    container_name: mysql
+    environment:
+      MYSQL_DATABASE: delivery
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+    secrets:
+      - db_password
+      - db_root_password
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  backend:
+    image: docker.io/seifeldinmahmoud/delivery-backend:1.0
+    build: ./backend
+    container_name: backend
+    environment:
+      PORT: "4000"
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: delivery
+      DB_USERNAME: appuser
+      DB_DIALECT: mysql
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+      JWT_EXPIRATION: 1d
+    secrets:
+      - db_password
+      - jwt_secret
+    volumes:
+      - backend-logs:/app/logs
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - backend-net
+      - frontend-net
+    restart: unless-stopped
+    # no "ports:" on purpose: only reachable through the frontend's nginx
+
+  frontend:
+    image: docker.io/seifeldinmahmoud/delivery-frontend:1.0
+    build: ./frontend
+    container_name: frontend
+    environment:
+      BACKEND_HOST: backend
+      BACKEND_PORT: "4000"
+    ports:
+      - "8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - frontend-net
+    restart: unless-stopped
+
+networks:
+  frontend-net:
+  backend-net:
+
+volumes:
+  db-data:
+  backend-logs:
+
+secrets:
+  db_password:
+    external: true
+  db_root_password:
+    external: true
+  jwt_secret:
+    external: true
