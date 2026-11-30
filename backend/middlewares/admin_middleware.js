@@ -1,4 +1,4 @@
-const { asyncWrapper } = require('../utils/asyncwrapper');
+const { asyncWrapper } = require('../utils/asyncWrapper');
 const appError = require('../utils/appError');
 const logger = require('../config/logger');
 
