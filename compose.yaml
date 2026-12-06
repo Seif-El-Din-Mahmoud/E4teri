@@ -6,6 +6,7 @@ services:
   mysql:
     image: docker.io/seifeldinmahmoud/delivery-mysql:1.0
     build: ./database
+    container_name: mysql
     environment:
       MYSQL_DATABASE: delivery
       MYSQL_USER: appuser
@@ -23,6 +24,7 @@ services:
   backend:
     image: docker.io/seifeldinmahmoud/delivery-backend:1.0
     build: ./backend
+    container_name: backend
     environment:
       PORT: "4000"
       DB_HOST: mysql
@@ -48,6 +50,7 @@ services:
   frontend:
     image: docker.io/seifeldinmahmoud/delivery-frontend:1.0
     build: ./frontend
+    container_name: frontend
     environment:
       BACKEND_HOST: backend
       BACKEND_PORT: "4000"
