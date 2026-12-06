@@ -1,6 +1,7 @@
 require("dotenv").config();
 const fs = require("fs");
 
+//looping and assigning env to podman secrets
 //podman secrets are mounted as files. For each NAME_FILE variable, load the file's content into process.env.NAME.
 for (const key of ["DB_PASSWORD", "JWT_SECRET"]) {
     const file = process.env[`${key}_FILE`];
