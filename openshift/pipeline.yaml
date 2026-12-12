@@ -1,0 +1,115 @@
+﻿apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  annotations:
+    tekton.dev/default-workspace: '{"shared-workspace":[{"type":"pvc","name":"pipeline-pvc"}]}'
+  creationTimestamp: "2026-12-12T22:27:03Z"
+  generation: 7
+  name: e4teri-pipeline
+  namespace: ahmedessam20236012-dev
+  resourceVersion: "7366487445"
+  uid: 3656f17a-3ae3-43e2-b571-b69ce3acb34f
+spec:
+  finally:
+  - name: deploy-app
+    params:
+    - name: SCRIPT
+      value: oc set image deployment/backend backend=image-registry.openshift-image-registry.svc:5000/ahmedessam20236012-dev/backend-pipeline:latest
+    - name: VERSION
+      value: latest
+    taskRef:
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: openshift-client
+      - name: namespace
+        value: openshift-pipelines
+      resolver: cluster
+  tasks:
+  - name: fetch-source
+    params:
+    - name: CRT_FILENAME
+      value: ca-bundle.crt
+    - name: HTTP_PROXY
+      value: ""
+    - name: HTTPS_PROXY
+      value: ""
+    - name: NO_PROXY
+      value: ""
+    - name: SUBDIRECTORY
+      value: ""
+    - name: USER_HOME
+      value: /home/git
+    - name: DELETE_EXISTING
+      value: "true"
+    - name: VERBOSE
+      value: "false"
+    - name: SSL_VERIFY
+      value: "true"
+    - name: URL
+      value: https://github.com/Seif-El-Din-Mahmoud/E4teri
+    - name: REVISION
+      value: main
+    - name: REFSPEC
+      value: ""
+    - name: SUBMODULES
+      value: "true"
+    - name: DEPTH
+      value: "1"
+    - name: SPARSE_CHECKOUT_DIRECTORIES
+      value: ""
+    taskRef:
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: git-clone
+      - name: namespace
+        value: openshift-pipelines
+      resolver: cluster
+    workspaces:
+    - name: output
+      workspace: shared-workspace
+  - name: build-image
+    params:
+    - name: IMAGE
+      value: image-registry.openshift-image-registry.svc:5000/ahmedessam20236012-dev/backend-pipeline:latest
+    - name: VERSION
+      value: latest
+    - name: IMAGE_SCRIPTS_URL
+      value: image:///usr/libexec/s2i
+    - name: ENV_VARS
+      value: []
+    - name: CONTEXT
+      value: backend
+    - name: STORAGE_DRIVER
+      value: vfs
+    - name: FORMAT
+      value: oci
+    - name: BUILD_EXTRA_ARGS
+      value: ""
+    - name: PUSH_EXTRA_ARGS
+      value: ""
+    - name: SKIP_PUSH
+      value: "false"
+    - name: TLS_VERIFY
+      value: "false"
+    - name: VERBOSE
+      value: "false"
+    runAfter:
+    - fetch-source
+    taskRef:
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: s2i-nodejs-1-24-0
+      - name: namespace
+        value: openshift-pipelines
+      resolver: cluster
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+  workspaces:
+  - name: shared-workspace
