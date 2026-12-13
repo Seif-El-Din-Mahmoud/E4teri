@@ -45,7 +45,6 @@ CREATE TABLE IF NOT EXISTS assigned_to (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ---------- seed data ----------
--- Replace each <HASH> with a real bcrypt hash (see below)
 INSERT INTO users (name, email, password, phone_number, role) VALUES
 -- Admin user with password 'Admin123!'
   ('Admin',        'admin@example.com',    '$2b$10$qsCkZuBh1Us0sSiMgl/EAuLrE7AdOiJJCTC8aciQv6dlBNWpCdRza','01000000001', 'admin'),
