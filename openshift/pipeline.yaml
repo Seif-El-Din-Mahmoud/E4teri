@@ -2,7 +2,6 @@
 kind: Pipeline
 metadata:
   name: e4teri-pipeline
-  namespace: ahmedessam20236012-dev
 spec:
   workspaces:
     - name: shared-workspace
